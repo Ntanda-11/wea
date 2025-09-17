@@ -1,0 +1,264 @@
+<WeatherAppLayout>:
+    ScrollView:
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(20)  # Changed from 40 to dp(20)
+            spacing: dp(15)  # Changed from 30 to dp(15)
+
+            # Search section
+            BoxLayout:
+                size_hint_y: None
+                height: dp(50)  # Increased from 40 to dp(50)
+                spacing: dp(10)
+                TextInput:
+                    id: search_input
+                    hint_text: 'Enter city name'
+                    size_hint_x: 0.7
+                    font_size: dp(16)  # Added font size
+                Button:
+                    text: 'Search'
+                    size_hint_x: 0.3
+                    font_size: dp(14)  # Added font size
+                    on_press: root.search_location()
+
+            # Date and time
+            BoxLayout:
+                size_hint_y: None
+                height: dp(40)  # Increased from 30 to dp(40)
+                spacing: dp(5)
+                Label:
+                    text: root.current_date
+                    text_size: self.width, None
+                    font_size: dp(14)  # Added font size
+                Label:
+                    text: root.current_time
+                    text_size: self.width, None
+                    font_size: dp(14)  # Added font size
+
+            # Location
+            Label:
+                text: root.location_name
+                size_hint_y: None
+                height: dp(50)  # Increased from 40 to dp(50)
+                font_size: dp(20)  # Changed from '20sp' to dp(20)
+                bold: True
+                text_size: self.width, None
+
+            # Current weather
+            GridLayout:
+                cols: 2
+                size_hint_y: None
+                height: dp(200)  # Increased from 150 to dp(200)
+                spacing: dp(10)
+                row_default_height: dp(30)  # Added row height
+                Label:
+                    text: 'Temperature:'
+                    bold: True
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: root.current_temp
+                    font_size: dp(20)  # Changed from '24sp' to dp(20)
+                Label:
+                    text: 'Weather:'
+                    bold: True
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: root.current_weather
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: 'Humidity:'
+                    bold: True
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: root.current_humidity
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: 'Wind Speed:'
+                    bold: True
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: root.current_wind
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: 'Pressure:'
+                    bold: True
+                    font_size: dp(16)  # Added font size
+                Label:
+                    text: root.current_pressure
+                    font_size: dp(16)  # Added font size
+
+            # Weekly Forecast Header
+            Label:
+                text: '7-Day Forecast'
+                size_hint_y: None
+                height: dp(50)  # Increased from 40 to dp(50)
+                font_size: dp(18)  # Changed from '18sp' to dp(18)
+                bold: True
+                text_size: self.width, None
+
+            # Weekly Forecast Grid
+            GridLayout:
+                cols: 7
+                size_hint_y: None
+                height: dp(300)  # Increased from 200 to dp(300)
+                spacing: dp(5)
+                row_default_height: dp(40)  # Added consistent row height
+
+                # Day names row
+                Label:
+                    text: root.forecast_days[0]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)  # Added font size
+                Label:
+                    text: root.forecast_days[1]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+                Label:
+                    text: root.forecast_days[2]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+                Label:
+                    text: root.forecast_days[3]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+                Label:
+                    text: root.forecast_days[4]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+                Label:
+                    text: root.forecast_days[5]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+                Label:
+                    text: root.forecast_days[6]
+                    text_size: self.width, None
+                    bold: True
+                    font_size: dp(12)
+
+                # Dates row
+                Label:
+                    text: root.forecast_dates[0]
+                    text_size: self.width, None
+                    font_size: dp(10)  # Added font size
+                Label:
+                    text: root.forecast_dates[1]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_dates[2]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_dates[3]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_dates[4]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_dates[5]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_dates[6]
+                    text_size: self.width, None
+                    font_size: dp(10)
+
+                # Min temperatures row
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[0]
+                    text_size: self.width, None
+                    font_size: dp(12)  # Changed from '14sp' to dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[1]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[2]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[3]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[4]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[5]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Min: ' + root.forecast_temps_min[6]
+                    text_size: self.width, None
+                    font_size: dp(12)
+
+                # Max temperatures row
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[0]
+                    text_size: self.width, None
+                    font_size: dp(12)  # Changed from '14sp' to dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[1]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[2]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[3]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[4]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[5]
+                    text_size: self.width, None
+                    font_size: dp(12)
+                Label:
+                    text: 'Max: ' + root.forecast_temps_max[6]
+                    text_size: self.width, None
+                    font_size: dp(12)
+
+                # Weather conditions row
+                Label:
+                    text: root.forecast_weather[0]
+                    text_size: self.width, None
+                    font_size: dp(10)  # Changed from '12sp' to dp(10)
+                Label:
+                    text: root.forecast_weather[1]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_weather[2]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_weather[3]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_weather[4]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_weather[5]
+                    text_size: self.width, None
+                    font_size: dp(10)
+                Label:
+                    text: root.forecast_weather[6]
+                    text_size: self.width, None
+                    font_size: dp(10)
